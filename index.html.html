@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Suryavanshi | Education Systems Transformation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --deep-green: #138808;
+            --navy: #1a237e;
+            --warm-cream: #FFF8F0;
+            --charcoal: #2D2D2D;
+            --soft-gray: #6B7280;
+            --accent-gold: #D4A843;
+            --light-saffron: #FFF3E0;
+            --light-green: #E8F5E9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--saffron);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 153, 51, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--saffron);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--saffron);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--saffron);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            background: linear-gradient(135deg, var(--warm-cream) 0%, #fff 50%, var(--light-saffron) 100%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light-green);
+            color: var(--deep-green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(19, 136, 8, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--saffron);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 153, 51, 0.2);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--soft-gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--soft-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            z-index: 1;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 2px dashed var(--saffron);
+            border-radius: 50%;
+            top: 25px;
+            left: 25px;
+            animation: spin 30s linear infinite;
+        }
+
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px dashed var(--deep-green);
+            border-radius: 50%;
+            top: 50px;
+            left: 50px;
+            animation: spin 25s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .impact-circle {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--saffron), var(--accent-gold));
+            border-radius: 50%;
+            top: 75px;
+            left: 75px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(255, 153, 51, 0.3);
+        }
+
+        .impact-circle .big-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .impact-circle .impact-text {
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0 2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--soft-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Impact Numbers Strip */
+        .impact-strip {
+            background: linear-gradient(90deg, var(--navy), #283593);
+            padding: 3rem 5%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .impact-item {
+            text-align: center;
+            color: white;
+        }
+
+        .impact-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--saffron);
+            display: block;
+        }
+
+        .impact-item .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--soft-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image .img-frame {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--light-saffron), var(--light-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image .img-frame i {
+            font-size: 8rem;
+            color: var(--saffron);
+            opacity: 0.3;
+        }
+
+        .about-image .floating-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--deep-green);
+        }
+
+        .floating-card h4 {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .floating-card p {
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Competencies */
+        .competencies {
+            background: var(--warm-cream);
+        }
+
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comp-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--saffron);
+            transition: width 0.3s;
+        }
+
+        .comp-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .comp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .comp-card i {
+            font-size: 2rem;
+            color: var(--saffron);
+            margin-bottom: 1rem;
+        }
+
+        .comp-card h4 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .comp-card p {
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Experience Timeline */
+        .experience {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--saffron), var(--deep-green));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--saffron);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--saffron);
+        }
+
+        .timeline-content {
+            background: var(--warm-cream);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--navy);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-header h3 {
+            color: var(--navy);
+            font-size: 1.2rem;
+        }
+
+        .timeline-header .org {
+            color: var(--saffron);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .timeline-date {
+            background: var(--navy);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content ul li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+        }
+
+        .timeline-content ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--saffron);
+            font-weight: bold;
+        }
+
+        /* Education & Certs */
+        .education {
+            background: linear-gradient(135deg, var(--navy), #283593);
+            color: white;
+        }
+
+        .education .section-header h2,
+        .education .section-header p {
+            color: white;
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .edu-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--saffron);
+        }
+
+        .edu-card .institution {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-card .year {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .cert-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cert-list i {
+            color: var(--saffron);
+        }
+
+        /* Skills */
+        .skills {
+            background: var(--warm-cream);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category h3 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            border: 1px solid rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .lang-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .lang-item:last-child {
+            border-bottom: none;
+        }
+
+        .lang-name {
+            font-weight: 600;
+            color: var(--navy);
+            width: 100px;
+        }
+
+        .lang-level {
+            flex: 1;
+            height: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .lang-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--saffron), var(--accent-gold));
+            border-radius: 10px;
+        }
+
+        .lang-level-text {
+            font-size: 0.85rem;
+            color: var(--soft-gray);
+            width: 120px;
+            text-align: right;
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--warm-cream), white);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 153, 51, 0.2);
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--soft-gray);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            border: 1px solid rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(26, 35, 126, 0.2);
+        }
+
+        .contact-link i {
+            color: var(--saffron);
+        }
+
+        .contact-link:hover i {
+            color: var(--saffron);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--saffron);
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-visual {
+                display: none;
+            }
+            .about-grid,
+            .edu-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .timeline-item {
+                padding-left: 50px;
+            }
+            .timeline::before {
+                left: 15px;
+            }
+            .timeline-dot {
+                left: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Vishal<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#competencies">Competencies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i>
+                LinkedIn Top Voice — Critical Thinking & Decision-Making
+            </div>
+            <h1>Transforming <span class="highlight">Education Systems</span> at Scale</h1>
+            <p class="hero-subtitle">
+                Government Programme Management · District Transformation · FLN / NIPUN Bharat · Stakeholder Engagement
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">3,000+</span>
+                    <span class="stat-label">Schools Reached</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">142K+</span>
+                    <span class="stat-label">Students Impacted</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Teachers Trained</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#experience" class="btn btn-primary">
+                    <i class="fas fa-briefcase"></i> View My Work
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="impact-circle">
+                <span class="big-number">142K+</span>
+                <span class="impact-text">Students Reached Through NIPUN Bharat</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Strip -->
+    <div class="impact-strip" id="impact">
+        <div class="impact-item">
+            <span class="number">3,000+</span>
+            <span class="label">Schools Covered</span>
+        </div>
+        <div class="impact-item">
+            <span class="number">142,000+</span>
+            <span class="label">Students Assessed</span>
+        </div>
+        <div class="impact-item">
+            <span class="number">1,400+</span>
+            <span class="label">Classroom Observations</span>
+        </div>
+        <div class="impact-item">
+            <span class="number">500+</span>
+            <span class="label">Teachers Upskilled</span>
+        </div>
+        <div class="impact-item">
+            <span class="number">25</span>
+            <span class="label">District Resource Groups</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <h3>Driving Systemic Change in Public Education</h3>
+                <p>
+                    Results-driven development professional with 3+ years in government programme management, 
+                    district transformation, and FLN/NIPUN Bharat delivery across Maharashtra and Odisha.
+                </p>
+                <p>
+                    I specialize in translating state government policy into structured field action — 
+                    from pioneering Pune's first NIPUN Assessment Dashboard to institutionalising 
+                    instructional quality monitoring within ZP governance frameworks.
+                </p>
+                <p>
+                    My work sits at the intersection of <strong>public policy advocacy</strong>, 
+                    <strong>data-driven decision making</strong>, and <strong>community development</strong> — 
+                    building accountable public education delivery systems that outlast individual interventions.
+                </p>
+            </div>
+            <div class="about-image fade-in">
+                <div class="img-frame">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="floating-card">
+                    <h4>Current Role</h4>
+                    <p>Project Associate — PMU<br>Leadership for Equity, Pune</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies -->
+    <section class="competencies" id="competencies">
+        <div class="section-header fade-in">
+            <h2>Core Competencies</h2>
+            <p>Specialized expertise built across district, state, and community levels</p>
+        </div>
+        <div class="comp-grid">
+            <div class="comp-card fade-in">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>District Transformation & Advocacy</h4>
+                <p>Building accountable governance structures across ZP, DEO, BEOs, and DIET levels</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-tasks"></i>
+                <h4>Programme Lifecycle Management</h4>
+                <p>End-to-end design, implementation, and scaling of large-scale education programmes</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-chart-line"></i>
+                <h4>Monitoring & Evaluation (M&E)</h4>
+                <p>Real-time dashboards, impact tracking, and evidence-based governance reviews</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-users"></i>
+                <h4>Stakeholder Engagement</h4>
+                <p>Multi-level partnerships with government, NGOs, and community stakeholders</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h4>Capacity Building & Training</h4>
+                <p>Structured teacher training, DRG establishment, and instructional monitoring</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-book-reader"></i>
+                <h4>FLN / NIPUN Bharat</h4>
+                <p>Foundational Literacy & Numeracy programme design and district-wide rollout</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-balance-scale"></i>
+                <h4>Public Policy & Governance</h4>
+                <p>Policy-to-action alignment and PGI tracking for education performance grading</p>
+            </div>
+            <div class="comp-card fade-in">
+                <i class="fas fa-database"></i>
+                <h4>Data-Based Decision Making</h4>
+                <p>Assessment design, data collection operations, and strategic analytics</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="experience" id="experience">
+        <div class="section-header fade-in">
+            <h2>Professional Journey</h2>
+            <p>From grassroots tribal districts to statewide programme management</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>Project Associate — Programme Management Unit</h3>
+                            <span class="org">Leadership for Equity (LFE)</span>
+                        </div>
+                        <span class="timeline-date">Nov 2024 – Present</span>
+                    </div>
+                    <ul>
+                        <li>Drove district-wide FLN transformation across <strong>3,000+ ZP and Model Schools</strong> in Pune, scaling literacy outcomes for <strong>142,000+ students</strong></li>
+                        <li>Institutionalised multi-tiered governance engaging ZP, DEO, BEOs, 142 Kendra Pramukhs, and DIET</li>
+                        <li>Pioneered Pune's first <strong>NIPUN Assessment Dashboard</strong> (Grades 1–5) leveraging real-time impact data for policy decisions</li>
+                        <li>Designed capacity building programme generating <strong>1,400+ documented classroom observations</strong></li>
+                        <li>Developed strategic PGI tracking framework for high-weightage UDISE+ indicators</li>
+                        <li>Facilitated Gunvatta Kaksha Baithaks driving policy-to-action alignment</li>
+                        <li>Negotiated partnerships with <strong>5+ NGOs</strong> aligning community interventions across ZP schools</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>State Coordinator — FLN Assessment Programme</h3>
+                            <span class="org">Educational Initiatives (Ei)</span>
+                        </div>
+                        <span class="timeline-date">Aug 2024 – Dec 2024</span>
+                    </div>
+                    <ul>
+                        <li>Directed large-scale FLN assessment operations across <strong>5 districts</strong>: Latur, Osmanabad, Nanded, Chandrapur, and Gadchiroli</li>
+                        <li>Secured government permissions and coordinated block and district-level officials</li>
+                        <li>Recruited, trained, and managed a <strong>50-member field enumerator team</strong> with daily milestone tracking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>Gandhi Fellow — Education Systems Transformation</h3>
+                            <span class="org">Piramal Foundation – Gandhi Fellowship</span>
+                        </div>
+                        <span class="timeline-date">Aug 2022 – Jun 2024</span>
+                    </div>
+                    <ul>
+                        <li>Implemented NEP 2020-aligned <strong>Project-Based Learning</strong> for 1,500+ students across 4 schools</li>
+                        <li>Administered PISA-aligned baseline assessments to establish learning benchmarks</li>
+                        <li>Mobilised community stakeholders for re-enrolment drive reaching <strong>1,400+ out-of-school youth</strong> across 6 Aspirational Districts</li>
+                        <li>Achieved <strong>30% improvement</strong> in student retention rates</li>
+                        <li>Upskilled <strong>500+ government teachers</strong> in digital literacy</li>
+                        <li>Established <strong>25 District Resource Groups (DRGs)</strong> as sustainable capacity building networks</li>
+                        <li>Facilitated 5T leadership and pedagogy training for <strong>300+ teachers</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="education">
+        <div class="section-header fade-in">
+            <h2>Education & Credentials</h2>
+            <p>Academic foundation and professional certifications</p>
+        </div>
+        <div class="edu-grid">
+            <div class="edu-card fade-in">
+                <h3><i class="fas fa-university"></i> Education</h3>
+                <div style="margin-top: 1rem;">
+                    <div class="institution">Bachelor of Commerce (B.Com)</div>
+                    <div class="institution" style="opacity: 0.9;">Sant Gadge Baba Amravati University</div>
+                    <div class="year">Jun 2019 – May 2022</div>
+                </div>
+            </div>
+            <div class="edu-card fade-in">
+                <h3><i class="fas fa-certificate"></i> Certifications & Training</h3>
+                <ul class="cert-list" style="margin-top: 1rem;">
+                    <li><i class="fas fa-check-circle"></i> Exercising Leadership — Aspire Institute, Aspire Leaders Program</li>
+                    <li><i class="fas fa-check-circle"></i> Project-Based Learning — Connecting Dreams Foundation</li>
+                    <li><i class="fas fa-check-circle"></i> Survey Executive Enumerator — Ministry of Statistics & Programme Implementation, GoI</li>
+                    <li><i class="fas fa-check-circle"></i> Child Safety & Rational Education — Arpan Foundation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Languages -->
+    <section class="skills">
+        <div class="section-header fade-in">
+            <h2>Skills & Languages</h2>
+            <p>Technical toolkit and multilingual capabilities for diverse stakeholder engagement</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-laptop-code"></i> Technical Skills</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">MS Excel (Advanced)</span>
+                    <span class="skill-tag">Google Workspace</span>
+                    <span class="skill-tag">Google Sheets</span>
+                    <span class="skill-tag">Google Forms</span>
+                    <span class="skill-tag">Google Drive</span>
+                    <span class="skill-tag">Canva</span>
+                    <span class="skill-tag">Notion</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">Dashboard Design</span>
+                    <span class="skill-tag">M&E Frameworks</span>
+                </div>
+            </div>
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-language"></i> Languages</h3>
+                <div style="margin-top: 1rem;">
+                    <div class="lang-item">
+                        <span class="lang-name">Marathi</span>
+                        <div class="lang-level"><div class="lang-level-fill" style="width: 100%;"></div></div>
+                        <span class="lang-level-text">Native</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Hindi</span>
+                        <div class="lang-level"><div class="lang-level-fill" style="width: 100%;"></div></div>
+                        <span class="lang-level-text">Native</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">English</span>
+                        <div class="lang-level"><div class="lang-level-fill" style="width: 85%;"></div></div>
+                        <span class="lang-level-text">Professional</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Odia</span>
+                        <div class="lang-level"><div class="lang-level-fill" style="width: 60%;"></div></div>
+                        <span class="lang-level-text">Working Knowledge</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-card fade-in">
+            <h3>Let's Build Impact Together</h3>
+            <p>Open to collaborations in education systems transformation, district governance, and FLN programme scaling</p>
+            <div class="contact-links">
+                <a href="mailto:suryavanshiukd@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> suryavanshiukd@gmail.com
+                </a>
+                <a href="tel:+917507024080" class="contact-link">
+                    <i class="fas fa-phone"></i> +91 75070 24080
+                </a>
+                <a href="https://linkedin.com/in/vishalsuryavanshi" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+            <div style="margin-top: 2rem; color: var(--soft-gray); font-size: 0.9rem;">
+                <i class="fas fa-map-marker-alt" style="color: var(--saffron);"></i> Pune, Maharashtra
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Crafted with purpose · <span>Education is the most powerful weapon</span> · Vishal Suryavanshi</p>
+    </footer>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate numbers on scroll
+        const animateNumber = (el, target, suffix = '') => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target.toLocaleString() + suffix;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString() + suffix;
+                }
+            }, 30);
+        };
+
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const text = entry.target.textContent;
+                    const num = parseInt(text.replace(/[^0-9]/g, ''));
+                    const suffix = text.replace(/[0-9,]/g, '');
+                    animateNumber(entry.target, num, suffix);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.impact-item .number, .stat-number').forEach(el => statObserver.observe(el));
+    </script>
+</body>
+</html>
